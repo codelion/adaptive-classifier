@@ -14,6 +14,10 @@
 
 ---
 
+Adaptive Classifier is an open-source Python library for text classification when your examples or labels change over time. Start with a Hugging Face transformer, then add new examples or classes without retraining from scratch. Use it to classify support tickets, group search queries, or tag text by topic.
+
+[Install from PyPI](https://pypi.org/project/adaptive-classifier/) · [Run the support ticket notebook](#try-now) · [Try the AI text detector demo](https://huggingface.co/spaces/adaptive-classifier/ai-detector)
+
 ## 🔗 Quick Links
 
 - 📚 **[HuggingFace Organization](https://huggingface.co/adaptive-classifier)** - Pre-trained models and datasets
@@ -23,8 +27,6 @@
   - [Enterprise-Ready Classifiers](https://huggingface.co/blog/codelion/enterprise-ready-classifiers)
 
 ---
-
-Adaptive Classifier is a PyTorch-based machine learning library that revolutionizes text classification with **continuous learning**, **dynamic class addition**, and **strategic defense against adversarial inputs**. Built on HuggingFace transformers, it enables zero-downtime model updates and enterprise-grade robustness.
 
 ## ✨ Key Features
 
