@@ -15,6 +15,7 @@ Everything here is a pure function of arrays so it can be tested on its own.
 """
 
 import math
+from decimal import Decimal
 from typing import Dict, List, Sequence
 
 import numpy as np
@@ -65,7 +66,8 @@ def conformal_threshold(scores: Sequence[float], alpha: float) -> float:
         raise ValueError(f"alpha must be between 0 and 1; got {alpha}")
     scores = np.sort(np.asarray(scores, dtype=float))
     n = len(scores)
-    rank = math.ceil((n + 1) * (1.0 - alpha))        # 1-based rank of the quantile
+    # Avoid rounding an exact rank up twice, e.g. 100 * (1 - 0.45) = 55.00000000000001.
+    rank = math.ceil((n + 1) * (1 - Decimal(str(alpha))))
     if n == 0 or rank > n:
         return float("inf")
     return float(scores[rank - 1])
