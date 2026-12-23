@@ -74,6 +74,12 @@ def test_fit_temperature_validates_input():
         cal.fit_temperature(np.array([0.5, 0.5, 0.5]), [0, 1, 0])      # not a matrix
 
 
+def test_conformal_threshold_at_an_exact_rank_boundary():
+    scores = np.arange(1, 100) / 100
+    assert cal.conformal_threshold(scores, 0.45) == 0.55
+    assert cal.conformal_threshold(scores, 0.44999999) == 0.56
+
+
 def test_conformal_threshold_picks_the_right_order_statistic():
     scores = np.arange(1, 10) / 10                                 # 0.1 ... 0.9, n = 9
     assert cal.conformal_threshold(scores, 0.1) == pytest.approx(0.9)    # ceil(10 * 0.9) = 9th
